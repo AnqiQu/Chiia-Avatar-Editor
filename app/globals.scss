@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --- Chiia base styles --- */
+:root {
+  color-scheme: light;
+  
+  --chiia-blue: #0056B8;
+  --chiia-softBlue: #678ACB;
+  --chiia-softBlue2: #8A97D0;
+  --chiia-lilac: #9F8FCC;
+  --chiia-surface: #F8FAFC;
+  --chiia-surfaceAlt: #E4E9F1;
+  --chiia-ink: #0F172A;
+  --chiia-glassWhite: rgba(255, 255, 255, 0.7);
+  --chiia-glassWhite2: rgba(255, 255, 255, 0.9);
+}
+
+.chiia-main-gradient {
+  background: linear-gradient(135deg, var(--chiia-softBlue) 0%, var(--chiia-softBlue2) 50%, var(--chiia-surface) 100%);
+}
+
+body {
+  @apply bg-chiia-surface text-chiia-ink font-body antialiased min-h-screen;
+}
+
+.material-symbols-rounded {
+  font-family: var(--font-symbols), "Material Symbols Rounded", sans-serif;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes chiiaTriangleSpinSticky {
+  0%,
+  65% {
+    transform: rotate(0deg);
+  }
+
+  85% {
+    transform: rotate(360deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.chiia-loading-triangle {
+  width: 0;
+  height: 0;
+  display: block;
+  border-left: 1.6rem solid transparent;
+  border-right: 1.6rem solid transparent;
+  border-bottom: 2.8rem solid #9F8FCC; // sky-400
+  filter: drop-shadow(0 0 18px #678ACB);
+
+  animation: chiiaTriangleSpinSticky 2.4s cubic-bezier(0.42, 0, 0.28, 1) infinite;
+  transform-origin: 50% 60%;
+}
